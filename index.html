@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitácora del viernes — Para Meraly</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">KUROMI · NAVIDAD</span>
+        <span id="counter">1 / 10</span>
+      </div>
+
+      <div class="audio-controls">
+        <button id="musicToggle" type="button" class="btn-music">♪ Pienso en ti</button>
+        <a
+          class="link-track"
+          href="https://youtu.be/qlhZIZWj23A?list=RDqlhZIZWj23A"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube
+        </a>
+      </div>
+    </header>
+
+    <audio id="bgMusic" src="audio/pienso-en-ti.mp3" loop preload="auto"></audio>
+
+    <section class="deck" id="deck" aria-live="polite">
+      <article class="card active">
+        <img src="img/p1.jpeg" alt="Nuestros momentos juntos" />
+        <span class="tag">01 · PORTADA NAVIDEÑA</span>
+        <h1>Bitácora del viernes</h1>
+        <p>Para Meraly, donde empezó el desvío. Toca la pantalla para activar el audio y pasa las hojas.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p2.jpeg" alt="El viernes" />
+        <span class="tag">02 · EL VIERNES</span>
+        <h2>Sin pedir permiso</h2>
+        <p>Nos conocimos un viernes y, desde ese momento, no hubo otro pensamiento más que tú.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p3.jpeg" alt="Antes del 24" />
+        <span class="tag">03 · ESPEJO DE NAVIDAD</span>
+        <h2>Antes del 24</h2>
+        <p>Tú dijiste que ya te hacía feliz antes del 24; yo digo que desde ese viernes cualquier día ya tenía sentido.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p4.jpeg" alt="Morado, violeta y Kuromi" />
+        <span class="tag">04 · TU TERRITORIO</span>
+        <h2>Morado, violeta y Kuromi</h2>
+        <p>Te queda el morado y esa vibra de Kuromi: dulce por fuera, con carácter propio e imposible de olvidar.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p5.jpeg" alt="Rayito de sol" />
+        <span class="tag">05 · CHISPA</span>
+        <h2>Rayito de sol</h2>
+        <p>Si yo soy tu rayito de sol, tú fuiste la chispa que encendió el motor.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p6.jpeg" alt="Archivo de risas" />
+        <span class="tag">06 · ARCHIVO</span>
+        <h2>Archivo de risas</h2>
+        <p>Guardo tus fotos serias, tus ocurrencias y tu lado más travieso: contigo nunca me aburro de leerte.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p7.jpeg" alt="La velita real" />
+        <span class="tag">07 · CONSTANCIA</span>
+        <h2>La velita real</h2>
+        <p>No pido magia para que dure; pido constancia para cuidarnos cada semana.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p8.jpeg" alt="Frecuencia" />
+        <span class="tag">08 · FRECUENCIA</span>
+        <h2>Pienso en ti</h2>
+        <p>Entre tanto ruido, <em>Pienso en ti</em> de Trémolo sigue siendo el fondo de este viaje —y tú, el destino.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p9.jpeg" alt="Ven conmigo" />
+        <span class="tag">09 · RUMBO</span>
+        <h2>Ven conmigo</h2>
+        <p>Si me dices «ven», no hace falta pensarlo dos veces; ya tengo el rumbo marcado.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p10.jpeg" alt="Ramo con Hot Wheels" />
+        <span class="tag">10 · CIERRE</span>
+        <h2>Gracias por tu libreta</h2>
+        <p>Gracias por tu libreta, Meraly. Me importas demasiado; ojalá todos los viernes que vengan sigan teniendo tu nombre.</p>
+      </article>
+    </section>
+
+    <div class="progress" id="progress"></div>
+
+    <nav class="nav">
+      <button id
