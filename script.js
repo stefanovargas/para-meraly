@@ -1,109 +1,143 @@
-const cards = [...document.querySelectorAll('.card')];
+const cover = document.getElementById('cover');
+const app = document.getElementById('app');
+const openBook = document.getElementById('openBook');
+const sheets = [...document.querySelectorAll('.sheet')];
+const deck = document.getElementById('deck');
 const counter = document.getElementById('counter');
-const progress = document.getElementById('progress');
+const dotsWrap = document.getElementById('dots');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const musicToggle = document.getElementById('musicToggle');
 const bgMusic = document.getElementById('bgMusic');
 const snow = document.getElementById('snow');
+const sparks = document.getElementById('sparks');
+const revealBox = document.getElementById('revealBox');
+const revealBtn = document.getElementById('revealBtn');
 
-let index = 0;
+let idx = 0;
 let startX = 0;
-let userPaused = false;
+let moved = false;
+let dragging = false;
 
-for (let i = 0; i < 24; i++) {
-  const flake = document.createElement('span');
-  flake.className = 'flake';
-  const size = 2 + Math.random() * 4;
-  flake.style.width = `${size}px`;
-  flake.style.height = `${size}px`;
-  flake.style.left = `${Math.random() * 100}%`;
-  flake.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
-  flake.style.animationDuration = `${7 + Math.random() * 8}s`;
-  flake.style.animationDelay = `-${Math.random() * 10}s`;
-  snow.appendChild(flake);
+for (let i = 0; i < 18; i++) {
+  const f = document.createElement('span');
+  f.className = 'flake';
+  const s = 2 + Math.random() * 3.5;
+  f.style.width = `${s}px`;
+  f.style.height = `${s}px`;
+  f.style.left = `${Math.random() * 100}%`;
+  f.style.opacity = (0.18 + Math.random() * 0.45).toFixed(2);
+  f.style.animationDuration = `${8 + Math.random() * 8}s`;
+  f.style.animationDelay = `-${Math.random() * 10}s`;
+  snow.appendChild(f);
 }
 
-cards.forEach((_, i) => {
-  const dot = document.createElement('span');
-  if (i === 0) dot.classList.add('done');
-  progress.appendChild(dot);
-});
+sheets.forEach(() => dotsWrap.appendChild(document.createElement('span')));
+const dots = [...dotsWrap.children];
 
-const dots = [...progress.children];
+const cuteIcons = ['♡', '✦', '❄', '🎀', '💜'];
 
-function syncMusicButton() {
-  if (!musicToggle || !bgMusic) return;
-  musicToggle.textContent = bgMusic.paused ? '♪ Pienso en ti' : '⏸ Pausar';
+function burst(x, y) {
+  for (let i = 0; i < 9; i++) {
+    const sp = document.createElement('span');
+    sp.className = 'spark';
+    sp.textContent = cuteIcons[Math.floor(Math.random() * cuteIcons.length)];
+    const angle = (Math.PI * 2 * i) / 9 + Math.random() * 0.4;
+    const dist = 28 + Math.random() * 42;
+    sp.style.left = `${x}px`;
+    sp.style.top = `${y}px`;
+    sp.style.color = i % 2 === 0 ? '#f5a3d8' : '#e6be6a';
+    sp.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    sp.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+    sparks.appendChild(sp);
+    setTimeout(() => sp.remove(), 900);
+  }
 }
 
-async function startMusic(force = false) {
+function syncAudio() {
+  if (!bgMusic || !musicToggle) return;
+  const playing = !bgMusic.paused;
+  musicToggle.textContent = playing ? '⏸ Pausar' : '♪ Pienso en ti';
+  musicToggle.classList.toggle('on', playing);
+}
+
+async function playAudio() {
   if (!bgMusic) return;
-  if (userPaused && !force) return;
   try {
     bgMusic.volume = 0.45;
     await bgMusic.play();
-    userPaused = false;
-  } catch {
-    // El navegador espera el primer toque/clic del usuario
-  }
-  syncMusicButton();
+  } catch {}
+  syncAudio();
 }
 
 function render() {
-  cards.forEach((card, i) => card.classList.toggle('active', i === index));
-  dots.forEach((dot, i) => dot.classList.toggle('done', i <= index));
-  counter.textContent = `${index + 1} / ${cards.length}`;
-  prevBtn.disabled = index === 0;
-  nextBtn.disabled = index === cards.length - 1;
+  sheets.forEach((s, i) => {
+    s.classList.toggle('active', i === idx);
+    s.querySelector('.flip-card')?.classList.remove('flipped');
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  counter.textContent = `${idx + 1} / ${sheets.length}`;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === sheets.length - 1;
 }
 
-prevBtn.addEventListener('click', () => {
-  if (index > 0) {
-    index--;
-    render();
-  }
+openBook.addEventListener('click', (e) => {
+  burst(e.clientX, e.clientY);
+  setTimeout(() => {
+    cover.hidden = true;
+    app.hidden = false;
+    playAudio();
+  }, 200);
 });
 
-nextBtn.addEventListener('click', () => {
-  if (index < cards.length - 1) {
-    index++;
-    render();
-  }
+document.querySelectorAll('.flip-card').forEach((card) => {
+  card.addEventListener('click', (e) => {
+    if (!moved) {
+      card.classList.toggle('flipped');
+      burst(e.clientX, e.clientY);
+    }
+  });
 });
 
-const deck = document.getElementById('deck');
-deck.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-deck.addEventListener('touchend', (e) => {
-  const diff = e.changedTouches[0].clientX - startX;
-  if (diff < -50 && index < cards.length - 1) {
-    index++;
-    render();
-  } else if (diff > 50 && index > 0) {
-    index--;
-    render();
-  }
+revealBtn?.addEventListener('click', (e) => {
+  revealBox.classList.add('revealed');
+  burst(e.clientX, e.clientY);
 });
 
-musicToggle?.addEventListener('click', async (e) => {
-  e.stopPropagation();
+musicToggle.addEventListener('click', async () => {
   if (!bgMusic) return;
-  if (bgMusic.paused) {
-    await startMusic(true);
-  } else {
-    bgMusic.pause();
-    userPaused = true;
-    syncMusicButton();
-  }
+  if (bgMusic.paused) await playAudio();
+  else bgMusic.pause();
+  syncAudio();
 });
 
-window.addEventListener('DOMContentLoaded', () => {
-  render();
-  startMusic();
-});
+prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+nextBtn.addEventListener('click', () => { if (idx < sheets.length - 1) { idx++; render(); } });
 
-document.addEventListener('pointerdown', () => {
-  if (bgMusic && bgMusic.paused && !userPaused) {
-    startMusic();
-  }
-}, { once: true });
+function onStart(x) { dragging = true; moved = false; startX = x; }
+function onMove(x) {
+  if (!dragging) return;
+  const diff = x - startX;
+  if (Math.abs(diff) > 10) moved = true;
+  const clamped = Math.max(-90, Math.min(90, diff));
+  sheets[idx].style.transform = `translateX(${clamped * 0.35}px) rotate(${clamped * 0.03}deg)`;
+}
+function onEnd(x) {
+  if (!dragging) return;
+  dragging = false;
+  const diff = x - startX;
+  sheets[idx].style.transform = '';
+  if (diff < -50 && idx < sheets.length - 1) { idx++; render(); }
+  else if (diff > 50 && idx > 0) { idx--; render(); }
+}
+
+deck.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+deck.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+deck.addEventListener('touchend', (e) => onEnd(e.changedTouches[0].clientX));
+deck.addEventListener('mousedown', (e) => onStart(e.clientX));
+window.addEventListener('mousemove', (e) => onMove(e.clientX));
+window.addEventListener('mouseup', (e) => { if (dragging) onEnd(e.clientX); });
+
+bgMusic?.addEventListener('play', syncAudio);
+bgMusic?.addEventListener('pause', syncAudio);
+render();
